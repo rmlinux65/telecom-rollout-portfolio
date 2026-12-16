@@ -8,6 +8,7 @@
   "dependencies": {
     "@evidence-dev/core-components": "^4.0.0",
     "@evidence-dev/evidence": "^39.0.0",
-    "@evidence-dev/postgres": "^1.0.0"
+    "@evidence-dev/postgres": "^1.0.0",
+    "typescript": "^5.7.0"
   }
 }
