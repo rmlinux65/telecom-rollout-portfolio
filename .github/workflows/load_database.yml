@@ -1,0 +1,26 @@
+name: Populate Neon Portfolio Database
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * 1'
+
+jobs:
+  build-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install database and data libraries
+        run: pip install pandas numpy sqlalchemy psycopg2-binary
+
+      - name: Run ETL script to populate Neon PostgreSQL
+        env:
+          PORTFOLIO_DB_URL: ${{ secrets.PORTFOLIO_DB_URL }}
+        run: python scripts/build_telecom_portfolio_db.py
