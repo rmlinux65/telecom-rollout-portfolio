@@ -5,7 +5,7 @@ title: Wireless Infrastructure & Vendor SLA Executive Dashboard
 This interactive dashboard connects directly to a **live, public read-only PostgreSQL database** combining public-domain FAA tower records and FCC broadband tiers with modeled program deployment schedules and crane pass-through audits.
 
 ```sql states
-SELECT DISTINCT state_code FROM vw_executive_rollout_summary ORDER BY state_code;
+SELECT DISTINCT state_code FROM neon_telecom.vw_executive_rollout_summary ORDER BY state_code;
 ```
 
 <Dropdown
@@ -21,7 +21,7 @@ SELECT
   COUNT(*) AS total_projects,
   ROUND(AVG(actual_cycle_days), 1) AS avg_cycle_days,
   ROUND(100.0 * SUM(CASE WHEN sla_status = 'On Track' THEN 1 ELSE 0 END) / COUNT(*), 1) AS sla_pct
-FROM vw_executive_rollout_summary
+FROM neon_telecom.vw_executive_rollout_summary
 WHERE state_code = '${inputs.selected_state.value}'
   AND sla_status != 'In Progress';
 ```
@@ -37,7 +37,7 @@ SELECT
   ntp_month,
   ROUND(AVG(actual_cycle_days), 1) AS monthly_avg_days,
   ROUND(AVG(rolling_3mo_avg_cycle_days), 1) AS rolling_3mo_days
-FROM vw_executive_rollout_summary
+FROM neon_telecom.vw_executive_rollout_summary
 WHERE state_code = '${inputs.selected_state.value}'
   AND actual_cycle_days IS NOT NULL
 GROUP BY ntp_month
@@ -61,6 +61,12 @@ SELECT
   sla_compliance_pct AS "SLA %",
   total_budgeted_usd AS "Budget ($)",
   total_billed_usd AS "Actual Billed ($)",
+  total_cost_variance_usd AS "Variance ($)"
+FROM neon_telecom.vw_vendor_sla_and_crane_variance
+ORDER BY total_cost_variance_usd DESC;
+```
+
+<DataTable data={vendor_audit} search=true />
   total_cost_variance_usd AS "Variance ($)"
 FROM vw_vendor_sla_and_crane_variance
 ORDER BY total_cost_variance_usd DESC;
