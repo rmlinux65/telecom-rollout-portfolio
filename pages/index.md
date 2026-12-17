@@ -8,27 +8,21 @@ This interactive dashboard connects directly to a **live, public read-only Postg
 SELECT DISTINCT state_code FROM neon_telecom.vw_executive_rollout_summary ORDER BY state_code;
 ```
 
-<Dropdown
-  data={states}
-  name=selected_state
-  value=state_code
-  title="Filter by State"
-  defaultValue="TX"
-/>
+<Dropdown data="{states}" defaultValue="TX" name="selected_state" title="Filter by State" value="state_code"/>
 
 ```sql kpis
 SELECT
   COUNT(*) AS total_projects,
   ROUND(AVG(actual_cycle_days), 1) AS avg_cycle_days,
-  ROUND(100.0 * SUM(CASE WHEN sla_status = 'On Track' THEN 1 ELSE 0 END) / COUNT(*), 1) AS sla_pct
+  ROUND(1.0 * SUM(CASE WHEN sla_status = 'On Track' THEN 1 ELSE 0 END) / COUNT(*), 3) AS sla_pct
 FROM neon_telecom.vw_executive_rollout_summary
 WHERE state_code = '${inputs.selected_state.value}'
   AND sla_status != 'In Progress';
 ```
 
-<BigValue data={kpis} value=total_projects title="Completed Sites" />
-<BigValue data={kpis} value=avg_cycle_days title="Avg Cycle Time (Days)" />
-<BigValue data={kpis} value=sla_pct title="SLA Compliance (%)" />
+<BigValue data="{kpis}" title="Completed Sites" value="total_projects"/>
+<BigValue data="{kpis}" title="Avg Cycle Time (Days)" value="avg_cycle_days"/>
+<BigValue data="{kpis}" fmt="pct1" title="SLA Compliance (%)" value="sla_pct"/>
 
 ## Monthly Cycle Time Trend vs. Rolling 3-Month Average
 
@@ -44,12 +38,7 @@ GROUP BY ntp_month
 ORDER BY ntp_month;
 ```
 
-<LineChart
-  data={trend}
-  x=ntp_month
-  y={['monthly_avg_days', 'rolling_3mo_days']}
-  yAxisTitle="Cycle Days"
-/>
+<LineChart 'rolling_3mo_days']} data="{trend}" x="ntp_month" y="{['monthly_avg_days'," yAxisTitle="Cycle Days"/>
 
 ## Vendor SLA & Crane Cost Variance Scorecard
 
@@ -66,10 +55,5 @@ FROM neon_telecom.vw_vendor_sla_and_crane_variance
 ORDER BY total_cost_variance_usd DESC;
 ```
 
-<DataTable data={vendor_audit} search=true />
-  total_cost_variance_usd AS "Variance ($)"
-FROM vw_vendor_sla_and_crane_variance
-ORDER BY total_cost_variance_usd DESC;
-```
-
+<DataTable data="{vendor_audit}" search="true"/>
 <DataTable data={vendor_audit} search=true />
