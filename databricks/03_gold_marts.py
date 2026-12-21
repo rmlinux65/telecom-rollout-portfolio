@@ -74,6 +74,17 @@ FROM {silver}.fact_market_usage_monthly u
 JOIN {silver}.dim_geography g ON g.county_fips = u.county_fips
 """)
 
-for table in ["rollout_sla", "vendor_cost", "site_performance_monthly", "county_usage"]:
+spark.sql(f"""
+CREATE OR REPLACE TABLE {gold}.supply_chain_kpis AS
+SELECT
+  o.vendor_code,
+  o.vendor_name,
+  o.otif_pct,
+  v.avg_lead_time_variance_days
+FROM {silver}.kpi_otif o
+LEFT JOIN {silver}.kpi_po_lead_time_variance v ON v.vendor_code = o.vendor_code
+""")
+
+for table in ["rollout_sla", "vendor_cost", "site_performance_monthly", "county_usage", "supply_chain_kpis"]:
     count = spark.table(f"{gold}.{table}").count()
     print(f"gold {table}: {count} rows")

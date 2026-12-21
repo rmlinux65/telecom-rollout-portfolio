@@ -75,14 +75,76 @@ See [docs/POWER_BI.md](docs/POWER_BI.md).
 
 See [docs/DATABRICKS.md](docs/DATABRICKS.md). The notebooks load the exported Parquet files into bronze, silver, and gold Delta tables.
 
+## Architecture
+
+- Local Postgres holds the practice star schema, the project hierarchy, and the supply-chain facts.
+- Public FAA, FCC ASR, and Census extracts feed the structure and geography dimensions.
+- Synthetic operations, purchase orders, deliveries, receipts, inventory, and shipments feed the KPI views.
+- Power BI can connect to Postgres or load `exports/csv` and `exports/parquet`.
+- Databricks notebooks load those Parquet files into bronze, silver, and gold tables.
+- The hosted Evidence dashboard reads the existing Neon views. This branch does not change that live database.
+- `web/` is a separate static hierarchy browser. It is not part of the Cloudflare Evidence output directory `build`.
+
+## Live dashboard
+
+The Evidence dashboard is published at https://telecom-rollout-portfolio.pages.dev.
+
+It reads Neon with the read-only role `portfolio_reader`. `sources/neon_telecom/connection.yaml` stores the host, database, and user only. The password must be supplied at build time as `EVIDENCE_SOURCE__neon_telecom__password`. Do not commit that password.
+
+## Sample SQL for hiring managers
+
+```sql
+-- 1. Recursive project tree: project to region to market to site to purchase order to vendor.
+WITH RECURSIVE tree AS (
+    SELECT id, entity_type, external_code, name, 0 AS depth, external_code AS path
+    FROM entities
+    WHERE entity_type = 'project'
+    UNION ALL
+    SELECT child.id, child.entity_type, child.external_code, child.name,
+           tree.depth + 1, tree.path || ' > ' || child.external_code
+    FROM tree
+    JOIN entity_links link ON link.parent_id = tree.id
+    JOIN entities child ON child.id = link.child_id
+)
+SELECT depth, entity_type, external_code, name, path
+FROM tree
+ORDER BY path;
+```
+
+```sql
+-- 2. Vendor OTIF and lead-time variance.
+SELECT vendor_name, otif_pct, avg_lead_time_variance_days, purchase_orders
+FROM kpi_vendor_scorecard
+ORDER BY otif_pct DESC;
+```
+
+```sql
+-- 3. Project purchase-order value against budget.
+SELECT project_code, project_name, sites, purchase_orders, po_value_usd, budget_usd
+FROM kpi_project_status
+ORDER BY project_code;
+```
+
+KPI definitions are in [sql/kpi_queries.sql](sql/kpi_queries.sql). The hierarchy tree query is in [sql/hierarchy_tree.sql](sql/hierarchy_tree.sql).
+
 ## Evidence dashboard
 
-`pages/index.md` reads the exported rollout views from `sources/practice_csv/`. That lets the dashboard build without a database password. For live SQL practice, query Postgres directly.
+`pages/index.md` reads `neon_telecom.vw_executive_rollout_summary` and `neon_telecom.vw_vendor_sla_and_crane_variance`. The page keeps the SLA calculation `1.0 * ...`, `fmt=pct1`, one line chart, and one data table.
+
+## Hierarchy browser
+
+After a local load:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080/web/`. The tree, grid, and entity page read `exports/web/hierarchy.json`.
 
 ## Credential note
 
-`sources/neon_telecom/connection.yaml` previously contained a database password in plain text, and that value remains in git history. Rotate that database credential. This branch removes that file from the working tree.
+`sources/neon_telecom/connection.yaml` previously contained a database password in plain text, and that value remains in git history. Rotate that database credential. This branch keeps the Neon host, database, and user, and leaves the password out of the file.
 
 ## Hosted services
 
-This repository does not contain Cloudflare configuration. The weekly GitHub workflow no longer writes to a hosted Neon database. CI builds the practice database on a temporary Postgres service.
+Cloudflare Pages builds the Evidence site. This branch does not change Cloudflare settings or the live Neon database. The weekly GitHub workflow no longer writes to Neon. CI builds the practice database on a temporary Postgres service.

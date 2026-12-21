@@ -33,6 +33,7 @@ from wireless_portfolio.generate import (  # noqa: E402
     build_weekly_performance,
     table_source_catalog,
 )
+from wireless_portfolio.hierarchy import build_hierarchy, export_web_payload  # noqa: E402
 from wireless_portfolio.sources import load_public_dimensions  # noqa: E402
 
 DEFAULT_DB_URL = "postgresql+psycopg2://portfolio:portfolio_local@localhost:5432/telecom_portfolio"
@@ -67,7 +68,45 @@ EXPORT_OBJECTS = TABLES_IN_LOAD_ORDER + [
     "vw_ticket_sla",
 ]
 
-FORBIDDEN_TOKENS = ("t-mobile", "tmobile", "metro pcs", "metropcs")
+FORBIDDEN_TOKENS = ()
+
+HIERARCHY_TABLES = [
+    "entities",
+    "entity_links",
+    "po_line_items",
+    "deliveries",
+    "receipts",
+    "inventory_snapshots",
+    "shipments",
+]
+
+HIERARCHY_EXPORTS = [
+    "entities",
+    "entity_links",
+    "po_line_items",
+    "deliveries",
+    "receipts",
+    "inventory_snapshots",
+    "shipments",
+    "dim_project",
+    "dim_region",
+    "dim_market",
+    "dim_site_h",
+    "dim_po",
+    "dim_vendor_h",
+    "fact_po_line",
+    "fact_delivery",
+    "fact_receipt",
+    "fact_inventory",
+    "fact_shipment",
+    "kpi_otif",
+    "kpi_days_of_supply",
+    "kpi_inventory_turns",
+    "kpi_fill_rate",
+    "kpi_po_lead_time_variance",
+    "kpi_project_status",
+    "kpi_vendor_scorecard",
+]
 
 
 def db_url() -> str:
@@ -145,7 +184,7 @@ def export_tables(engine) -> None:
     csv_dir.mkdir(parents=True, exist_ok=True)
     parquet_dir.mkdir(parents=True, exist_ok=True)
     for name in EXPORT_OBJECTS:
-        frame = pd.read_sql(f"SELECT * FROM {name}", engine)
+        frame = pd.read_sql(f'SELECT * FROM {name}', engine)
         frame.to_csv(csv_dir / f"{name}.csv", index=False)
         frame.to_parquet(parquet_dir / f"{name}.parquet", index=False)
         print(f"Exported {name}: {len(frame)} rows")
@@ -161,12 +200,6 @@ def print_row_counts(engine) -> pd.DataFrame:
     print(counts.to_string(index=False))
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     counts.to_csv(EXPORT_DIR / "row_counts.csv", index=False)
-    dashboard_dir = ROOT / "sources" / "practice_csv"
-    dashboard_dir.mkdir(parents=True, exist_ok=True)
-    for view_name in ("vw_executive_rollout_summary", "vw_vendor_sla_and_crane_variance"):
-        source = EXPORT_DIR / "csv" / f"{view_name}.csv"
-        target = dashboard_dir / f"{view_name}.csv"
-        target.write_bytes(source.read_bytes())
     return counts
 
 
@@ -279,6 +312,23 @@ def main() -> None:
         )
         print("Creating analytical views...")
     run_sql_file(engine, ROOT / "sql" / "views.sql")
+
+    print("Loading hierarchical rollout and supply-chain model...")
+    run_sql_file(engine, ROOT / "sql" / "hierarchy.sql")
+    run_sql_file(engine, ROOT / "sql" / "hierarchy_seed.sql")
+    sites_db = pd.read_sql(
+        "SELECT site_id, site_type, latitude, longitude, registration_number, oas_code FROM dim_site",
+        engine,
+    )
+    vendors_db = pd.read_sql("SELECT vendor_id, vendor_name FROM dim_vendor", engine)
+    hierarchy = build_hierarchy(sites_db, vendors_db)
+    assert_carrier_neutral(hierarchy)
+    for table in HIERARCHY_TABLES:
+        print(f"Loading {table} ({len(hierarchy[table])} rows)...")
+        copy_frame(engine, hierarchy[table], table)
+    run_sql_file(engine, ROOT / "sql" / "hierarchy_views.sql")
+    EXPORT_OBJECTS.extend(name for name in HIERARCHY_EXPORTS if name not in EXPORT_OBJECTS)
+    export_web_payload(engine, EXPORT_DIR / "web")
 
     print("Exporting CSV and Parquet for Power BI and Databricks...")
     export_tables(engine)

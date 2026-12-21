@@ -49,6 +49,19 @@ tables = [
     "fact_noc_ticket",
     "fact_site_outage",
     "meta_table_source",
+    "entities",
+    "entity_links",
+    "po_line_items",
+    "deliveries",
+    "receipts",
+    "inventory_snapshots",
+    "shipments",
+    "kpi_otif",
+    "kpi_fill_rate",
+    "kpi_inventory_turns",
+    "kpi_po_lead_time_variance",
+    "kpi_project_status",
+    "kpi_vendor_scorecard",
 ]
 
 for table in tables:
