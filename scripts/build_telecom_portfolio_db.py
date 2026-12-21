@@ -161,6 +161,12 @@ def print_row_counts(engine) -> pd.DataFrame:
     print(counts.to_string(index=False))
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     counts.to_csv(EXPORT_DIR / "row_counts.csv", index=False)
+    dashboard_dir = ROOT / "sources" / "practice_csv"
+    dashboard_dir.mkdir(parents=True, exist_ok=True)
+    for view_name in ("vw_executive_rollout_summary", "vw_vendor_sla_and_crane_variance"):
+        source = EXPORT_DIR / "csv" / f"{view_name}.csv"
+        target = dashboard_dir / f"{view_name}.csv"
+        target.write_bytes(source.read_bytes())
     return counts
 
 

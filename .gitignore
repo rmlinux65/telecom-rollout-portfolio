@@ -6,7 +6,7 @@ data/raw/
 .env.*
 !.env.example
 sources/**/connection.local.yaml
-# connection.yaml is a local template in this branch; keep hosted secrets out of git.
+sources/**/connection.options.yaml
 
 *.pem
 

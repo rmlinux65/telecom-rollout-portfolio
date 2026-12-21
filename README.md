@@ -77,11 +77,11 @@ See [docs/DATABRICKS.md](docs/DATABRICKS.md). The notebooks load the exported Pa
 
 ## Evidence dashboard
 
-`pages/index.md` still reads the original rollout views through the `neon_telecom` source. Point `sources/neon_telecom/connection.yaml` at your local database before running Evidence. Do not commit a hosted password.
+`pages/index.md` reads the exported rollout views from `sources/practice_csv/`. That lets the dashboard build without a database password. For live SQL practice, query Postgres directly.
 
 ## Credential note
 
-`sources/neon_telecom/connection.yaml` previously contained a database password in plain text, and that value remains in git history. Rotate that database credential. This branch removes the password from the working tree.
+`sources/neon_telecom/connection.yaml` previously contained a database password in plain text, and that value remains in git history. Rotate that database credential. This branch removes that file from the working tree.
 
 ## Hosted services
 

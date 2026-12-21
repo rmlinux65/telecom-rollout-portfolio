@@ -1,0 +1,9 @@
+vendor_id,vendor_name,specialty_tier,total_sites,sla_breaches,sla_compliance_pct,total_budgeted_usd,total_billed_usd,total_cost_variance_usd
+VND-101,Lone Star Tower & Civil LLC,Full Turnkey GC,407,459,61.43,15125074.68,15524130.36,399055.68
+VND-102,Red River Rigging & Crane,Heavy Lift Aggregator,0,0,,,,
+VND-103,Bayou Wireless Infrastructure,Full Turnkey GC,346,390,60.69,12644138.88,12981206.48,337067.6
+VND-104,Apex RAN Field Services,Tiger Team / Modernization,337,408,59.05,12461237.57,12789726.27,328488.7
+VND-105,Heartland Site Acquisitions,Civil & Backhaul,387,483,54.78,14246021.37,14551770.03,305748.66
+VND-106,Prairie Fiber & Power,Power and Fiber,340,402,59.12,12458205.03,12807866.49,349661.46
+VND-107,Gulf Coast Commissioning,Integration,351,417,59.83,12827339.44,13161276.3,333936.86
+VND-108,Metroplex Maintenance Co,Break-Fix,332,378,62.05,12247852.85,12561144.31,313291.46
