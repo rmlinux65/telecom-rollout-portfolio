@@ -1,0 +1,9 @@
+vendor_id,vendor_name,specialty_tier,region_coverage,contract_sla_days,pass_through_cap_pct,record_class
+VND-101,Lone Star Tower & Civil LLC,Full Turnkey GC,TX / OK,45,5.0,synthetic
+VND-102,Red River Rigging & Crane,Heavy Lift Aggregator,Multi-State,30,5.0,synthetic
+VND-103,Bayou Wireless Infrastructure,Full Turnkey GC,LA / AR / TX,50,5.0,synthetic
+VND-104,Apex RAN Field Services,Tiger Team / Modernization,Multi-State,35,5.0,synthetic
+VND-105,Heartland Site Acquisitions,Civil & Backhaul,OK / AR,60,5.0,synthetic
+VND-106,Prairie Fiber & Power,Power and Fiber,TX / OK / AR,40,4.5,synthetic
+VND-107,Gulf Coast Commissioning,Integration,LA / TX,28,5.0,synthetic
+VND-108,Metroplex Maintenance Co,Break-Fix,TX,14,3.0,synthetic

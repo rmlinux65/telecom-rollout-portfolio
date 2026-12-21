@@ -1,0 +1,9 @@
+body { font-family: sans-serif; margin: 1.5rem; color: #1c2430; }
+header { margin-bottom: 1rem; }
+nav button, #openBtn { margin-right: 0.4rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #d5dbe3; text-align: left; padding: 0.35rem 0.5rem; }
+.tree-row { font-family: ui-monospace, monospace; padding: 0.15rem 0; }
+.tree-row button { background: none; border: 0; color: #0b57d0; cursor: pointer; }
+#detailView { margin-top: 1.5rem; padding: 1rem; background: #f6f8fb; }
+dl { display: grid; grid-template-columns: 12rem 1fr; gap: 0.3rem 1rem; }

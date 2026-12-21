@@ -1,0 +1,7 @@
+vendor_code,vendor_name,delivered_pos,avg_lead_time_variance_days,avg_actual_lead_time_days,avg_promised_lead_time_days
+VND-1004,Nordic Telecom Supply,85,0.28,25.18,24.89
+VND-2101,Red River Rigging Supply,81,0.86,24.85,23.99
+VND-2102,Prairie Radio Logistics,78,0.14,23.0,22.86
+VND-2103,Gulf Coast Cable Co,63,0.33,23.86,23.52
+VND-2104,Heartland Power Systems,79,0.89,23.75,22.86
+VND-2105,Metroplex Antenna Works,95,0.35,23.94,23.59

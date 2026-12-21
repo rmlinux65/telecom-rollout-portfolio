@@ -1,0 +1,25 @@
+state_code,ticket_type,severity,tickets,closed_tickets,avg_resolve_hours,sla_met_pct
+AR,Power Alarm,Critical,376,376,5.85,63.56
+LA,VSWR / Antenna,Major,444,444,6.54,98.65
+TX,Performance Review,Minor,1598,1598,6.43,100.0
+AR,Performance Review,Minor,389,389,6.02,100.0
+OK,Backhaul Degraded,Major,522,522,6.35,90.8
+OK,Power Alarm,Critical,526,525,6.42,60.19
+TX,High Drop Rate,Major,1639,1638,6.07,76.92
+LA,High Drop Rate,Major,483,483,6.46,71.22
+AR,Backhaul Degraded,Major,418,417,6.22,89.69
+LA,Backhaul Degraded,Major,472,472,6.1,91.74
+TX,Sector Down,Critical,1708,1706,6.57,35.76
+OK,Performance Review,Minor,495,495,6.58,100.0
+TX,Backhaul Degraded,Major,1641,1640,6.4,89.82
+LA,Sector Down,Critical,470,469,6.33,36.46
+TX,VSWR / Antenna,Major,1661,1659,6.29,98.79
+LA,Performance Review,Minor,438,437,6.37,100.0
+AR,Sector Down,Critical,357,357,6.09,39.78
+TX,Power Alarm,Critical,1647,1646,6.21,63.06
+AR,VSWR / Antenna,Major,415,415,6.7,98.55
+OK,VSWR / Antenna,Major,474,473,6.15,99.15
+OK,Sector Down,Critical,496,495,6.2,40.4
+AR,High Drop Rate,Major,415,415,6.45,74.22
+OK,High Drop Rate,Major,488,488,6.26,75.2
+LA,Power Alarm,Critical,428,427,6.28,61.59

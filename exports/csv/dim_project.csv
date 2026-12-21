@@ -1,0 +1,5 @@
+project_id,project_code,project_name,status,program_manager,budget_usd,target_quarter
+11111111-1111-1111-1111-111111111111,PRJ-5G-2026,2026 5G Mid-Band Expansion,In Progress,George Mills,4500000.0,Q4-2026
+95c5d8fc-0959-5617-9c9e-44306981186b,PRJ-COV-2026,2026 Coverage Completion,In Progress,Program Office,2800000.0,Q3-2026
+8294cb43-1004-5c99-b520-53eb7edf5756,PRJ-CAP-2025,2025 Capacity Relief,Closed,Program Office,1900000.0,Q4-2025
+b07c7dae-d4c2-5b7a-987a-027360433790,PRJ-BH-2026,2026 Backhaul Refresh,Planning,Program Office,1200000.0,Q1-2027

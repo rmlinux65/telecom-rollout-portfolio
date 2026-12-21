@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-21T13:08:49.519436+00:00",
+  "target_states": [
+    "TX",
+    "OK",
+    "LA",
+    "AR"
+  ],
+  "modes": {
+    "census": "downloaded",
+    "faa": "downloaded",
+    "asr": "downloaded"
+  },
+  "notes": [
+    "Extracts contain public structure and geography attributes only.",
+    "FCC ASR contact names, phones, emails, and street addresses are omitted.",
+    "No carrier customer records are included."
+  ]
+}

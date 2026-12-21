@@ -1,3 +1,8 @@
+# Non-secret connection settings for the hosted Evidence dashboard.
+# The password is intentionally omitted. Evidence reads it from the
+# EVIDENCE_SOURCE__neon_telecom__password environment variable at build time.
+# Do not commit the password. The previous plaintext credential is in git history
+# and should be rotated.
 name: neon_telecom
 type: postgres
 options:
@@ -5,5 +10,4 @@ options:
   port: 5432
   database: neondb
   user: portfolio_reader
-  password: PublicReadOnly2026!
   ssl: true

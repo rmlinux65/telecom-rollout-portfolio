@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollout Hierarchy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Rollout Hierarchy</h1>
+    <p>Project, region, market, site, purchase order, and vendor records. Synthetic practice data, with public structure identifiers on sites.</p>
+    <nav>
+      <button id="treeBtn" type="button">Tree</button>
+      <button id="gridBtn" type="button">Grid</button>
+    </nav>
+    <label>Open entity by code <input id="codeInput" placeholder="DFW-1042"></label>
+    <button id="openBtn" type="button">Open</button>
+  </header>
+  <main>
+    <section id="treeView"></section>
+    <section id="gridView" hidden></section>
+    <section id="detailView"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

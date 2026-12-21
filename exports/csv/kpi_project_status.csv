@@ -1,0 +1,5 @@
+project_code,project_name,status,budget_usd,sites,purchase_orders,po_value_usd
+PRJ-5G-2026,2026 5G Mid-Band Expansion,In Progress,4500000.0,97,193,4059005.0
+PRJ-BH-2026,2026 Backhaul Refresh,Planning,1200000.0,48,96,1802880.0
+PRJ-CAP-2025,2025 Capacity Relief,Closed,1900000.0,48,96,1919519.5
+PRJ-COV-2026,2026 Coverage Completion,In Progress,2800000.0,48,96,1975216.0

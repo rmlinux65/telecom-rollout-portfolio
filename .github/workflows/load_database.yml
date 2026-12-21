@@ -1,13 +1,29 @@
-name: Populate Neon Portfolio Database
+name: Build local practice database
 
 on:
+  pull_request:
+  push:
+    branches:
+      - main
   workflow_dispatch:
-  schedule:
-    - cron: '0 8 * * 1'
 
 jobs:
   build-db:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio_local
+          POSTGRES_DB: telecom_portfolio
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio -d telecom_portfolio"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -15,12 +31,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install database and data libraries
-        run: pip install pandas numpy sqlalchemy psycopg2-binary
+        run: pip install -r requirements.txt
 
-      - name: Run ETL script to populate Neon PostgreSQL
+      - name: Build the practice database on the CI Postgres service
         env:
-          PORTFOLIO_DB_URL: ${{ secrets.PORTFOLIO_DB_URL }}
+          PORTFOLIO_DB_URL: postgresql+psycopg2://portfolio:portfolio_local@localhost:5432/telecom_portfolio
+          ALLOW_PUBLIC_DOWNLOAD: "1"
         run: python scripts/build_telecom_portfolio_db.py
+
+      - name: Run practice SQL
+        env:
+          PORTFOLIO_DB_URL: postgresql+psycopg2://portfolio:portfolio_local@localhost:5432/telecom_portfolio
+        run: python scripts/run_practice_queries.py

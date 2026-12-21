@@ -1,0 +1,7 @@
+technology_key,technology_name,radio_generation,band_label,duplex,record_class
+1,LTE Band 12,LTE,B12,FDD,synthetic
+2,LTE Band 66,LTE,B66,FDD,synthetic
+3,LTE Band 2,LTE,B2,FDD,synthetic
+4,5G NR n71,5G,n71,FDD,synthetic
+5,5G NR n41,5G,n41,TDD,synthetic
+6,5G NR n77,5G,n77,TDD,synthetic

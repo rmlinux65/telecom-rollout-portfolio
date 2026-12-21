@@ -1,0 +1,19 @@
+table_name,grain,record_class,source_name,notes
+dim_date,1 row per calendar day,synthetic,Generated calendar,Practice date dimension covering 2023-2027.
+dim_geography,1 row per county,public,US Census Bureau 2024 county gazetteer and 2024 population estimates,"TX, OK, LA, and AR counties."
+dim_tower_structure,1 row per FAA obstacle,public,FAA Daily Digital Obstacle File,Tower-like obstacle types in the four-state practice region. County is derived from the nearest Census county internal point.
+dim_asr_structure,1 row per ASR registration,public,FCC Antenna Structure Registration complete file r_tower.zip,"Coordinates from CO.dat. Contact names, phones, emails, and street addresses are omitted."
+dim_market_coverage,1 row per county,mixed,Census geography plus synthetic speed overlay,"FCC BDC and Form 477 county files returned HTTP 403 during the build, so advertised speeds are labeled synthetic."
+dim_vendor,1 row per vendor,synthetic,Generated vendor roster,Fictional vendors for SLA and cost practice.
+dim_technology,1 row per radio technology,synthetic,Generated technology list,Public 3GPP band labels used as practice attributes.
+dim_site,1 row per practice site,synthetic,Synthetic sites placed on public ASR coordinates,Site identifiers and names are synthetic. registration_number points at a public ASR structure.
+dim_sector,1 row per sector,synthetic,Generated sectors,Typically 3 sectors per macro site.
+dim_ticket_type,1 row per ticket type,synthetic,Generated ticket taxonomy,NOC practice categories.
+fact_site_milestones,1 row per project,synthetic,Generated rollout milestones,"Schedule, SLA, and delay reason are synthetic."
+fact_vendor_costs,1 row per cost line,synthetic,Generated vendor invoices,"Budget, billed amount, and crane pass-through are synthetic."
+fact_sector_performance_weekly,1 row per sector per week,synthetic,Generated radio KPIs,"Availability, throughput, drop rate, and traffic are synthetic."
+fact_market_usage_monthly,1 row per county per month,synthetic,Generated usage aggregates,"Subscriber counts are synthetic aggregates, not customer records."
+fact_noc_ticket,1 row per ticket,synthetic,Generated NOC tickets,No customer identifiers.
+fact_site_outage,1 row per outage,synthetic,Generated outages,Affected-customer counts are synthetic aggregates.
+meta_table_source,1 row per table,mixed,Loader catalog,Documents the source of every table.
+meta_load_run,1 row per load,mixed,Loader run log,"Records whether public files were downloaded, vendored, or replaced by fallback."
