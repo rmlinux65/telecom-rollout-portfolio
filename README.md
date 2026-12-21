@@ -73,7 +73,7 @@ See [docs/POWER_BI.md](docs/POWER_BI.md).
 
 ## Databricks
 
-See [docs/DATABRICKS.md](docs/DATABRICKS.md). The notebooks load the exported Parquet files into bronze, silver, and gold Delta tables.
+See [docs/DATABRICKS.md](docs/DATABRICKS.md). The notebooks load the exported Parquet files into bronze, silver, and gold Delta tables. `databricks/04_spreadsheet_merge.py` reads the weekly spreadsheet in `data/legacy/`, merges it with the milestone export, and writes `milestone_updates_merged` for Power BI.
 
 ## Architecture
 
