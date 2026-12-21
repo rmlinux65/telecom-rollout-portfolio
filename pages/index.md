@@ -2,7 +2,7 @@
 title: Wireless Infrastructure & Vendor SLA Executive Dashboard
 ---
 
-This interactive dashboard connects directly to a **live, public read-only PostgreSQL database** combining public-domain FAA tower records and FCC broadband tiers with modeled program deployment schedules and crane pass-through audits.
+This dashboard reads the practice PostgreSQL database. FAA tower attributes are public. Rollout schedules, vendors, and crane costs are synthetic practice records. Point the `neon_telecom` source at a local database before running Evidence.
 
 ```sql states
 SELECT DISTINCT state_code FROM neon_telecom.vw_executive_rollout_summary ORDER BY state_code;

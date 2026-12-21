@@ -1,0 +1,7 @@
+ticket_type_key,ticket_type,default_severity,sla_hours,record_class
+1,Sector Down,Critical,4,synthetic
+2,High Drop Rate,Major,8,synthetic
+3,VSWR / Antenna,Major,24,synthetic
+4,Backhaul Degraded,Major,12,synthetic
+5,Power Alarm,Critical,6,synthetic
+6,Performance Review,Minor,72,synthetic

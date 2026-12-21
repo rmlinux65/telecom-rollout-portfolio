@@ -1,0 +1,25 @@
+# Raw public downloads (re-fetched by the loader)
+data/raw/
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+sources/**/connection.local.yaml
+# connection.yaml is a local template in this branch; keep hosted secrets out of git.
+
+*.pem
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Evidence
+node_modules/
+.evidence/
+build/
+
+# OS
+.DS_Store

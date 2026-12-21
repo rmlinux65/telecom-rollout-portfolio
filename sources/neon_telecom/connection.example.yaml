@@ -1,0 +1,11 @@
+# Copy to connection.local.yaml for a local Evidence run.
+# Do not commit real hosted credentials.
+name: neon_telecom
+type: postgres
+options:
+  host: localhost
+  port: 5432
+  database: telecom_portfolio
+  user: portfolio
+  password: portfolio_local
+  ssl: false
